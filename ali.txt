@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffb6c9, #ffe4ec);
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.container {
+    background: #fff7fa;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 450px;
+    width: 100%;
+    box-shadow: 0 10px 30px #d46a8870;
+}
+
+h1 { color: #d6336c; }
+
+.envelope {
+    font-size: 100px;
+    cursor: pointer;
+    transition: transform .4s;
+}
+
+.envelope:hover {
+    transform: scale(1.1);
+}
+
+button {
+    background: #ff4f87;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+#letter {
+    display: none;
+    color: #74334c;
+    line-height: 1.8;
+    text-align: left;
+    margin-top: 20px;
+    white-space: pre-line;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>For Someone Special ❤️</h1>
+
+    <div class="envelope" onclick="openLetter()">💌</div>
+
+    <p id="instruction">You have a special letter waiting for you.</p>
+
+    <button onclick="openLetter()">Open My Letter ❤️</button>
+
+    <div id="letter"></div>
+</div>
+
+<script>
+const message = `Dear Love, ❤️
+
+I just want you to know how special you are to me.
+
+You make my ordinary days more meaningful.
+Your smile brings happiness, and your presence
+makes life a little more beautiful.
+
+I may not be perfect, but I promise to keep
+learning, understanding, and appreciating you.
+
+Thank you for being part of my life.
+
+With love,
+Your Boyfriend ❤️`;
+
+let opened = false;
+
+function openLetter() {
+    if (opened) return;
+    opened = true;
+
+    document.querySelector(".envelope").textContent = "💖";
+    document.getElementById("instruction").style.display = "none";
+
+    const letter = document.getElementById("letter");
+    letter.style.display = "block";
+
+    let i = 0;
+
+    function typeWriter() {
+        if (i < message.length) {
+            letter.textContent += message.charAt(i);
+            i++;
+            setTimeout(typeWriter, 45);
+        }
+    }
+
+    typeWriter();
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
